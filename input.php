@@ -56,7 +56,10 @@ require_once 'functions.php';
         <p>大切にしていること<br>
       <textarea name="values" rows="3" cols="60" placeholder="例：家族と話せること"></textarea></p>
 
-    <button type="submit">保存する</button>
+        <p>備考（3つの欄に入らない、医療やケアの希望）<br>
+      <textarea name="note" rows="3" cols="60" placeholder="例：輸血は望まない／痛みだけはとってほしい"></textarea></p>
+    　
+      <button type="submit">保存する</button>
     
   <script>
     // 「自動で転記する」ボタンを押したとき
