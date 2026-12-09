@@ -22,7 +22,7 @@ if ($s == null){
 $date = date('Y年n月j日', strtotime($s[1]));
 
 // この人のACP草案（PDF）の場所
-$pdf = 'data/drafts/'. $s[0]. 'pdf';
+$pdf = 'data/drafts/'. $s[0] . '.pdf';
 ?>
 
 <!DOCTYPE html>
