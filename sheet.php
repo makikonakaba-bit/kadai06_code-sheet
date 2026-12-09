@@ -33,6 +33,7 @@ $pdf = 'data/drafts/'. $s[0] . '.pdf';
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
+  <p><a href="list.php">← 一覧に戻る</a></p>
   <?php if (file_exists($pdf)) { ?>
   <p><a href="<?= h($pdf) ?>" target="_blank">📄 ACP草案を見る（PDF）</a></p>
   <?php } ?>
