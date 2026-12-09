@@ -18,6 +18,7 @@ require_once 'functions.php';
     <div>
       <p>ACP文書草案（PDF）から、自動で転記する</p>
       <input type="file" name="pdf" id="pdf" accept="application/pdf">
+       <p>合言葉：<input type="password" id="aikotoba" size="20"></p>
       <p><button type="button" id="auto">自動で転記する</button> <span id="autoStatus"></span></p>
     </div>
     <p>患者氏名 <input type="text" name="name" required></p>
@@ -73,6 +74,7 @@ require_once 'functions.php';
 
       // ファイルを送るための入れもの（FormData）に、PDF を入れる
       const fd = new FormData();
+      fd.append("aikotoba", $("#aikotoba").val());
       fd.append("pdf", file);
 
       // transcribe.php（転記係）に、PDF を送る

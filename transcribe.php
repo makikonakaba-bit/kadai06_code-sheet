@@ -3,6 +3,12 @@
 require_once 'config.php';
 header('Content-Type: application/json; charset=UTF-8');
 
+// ★ 合言葉が合っていなければ、Claude に頼まずに終わる（キーの料金を守る）
+if (($_POST['aikotoba'] ?? '') !== AIKOTOBA) {
+  echo json_encode(['error' => '合言葉がちがいます。'], JSON_UNESCAPED_UNICODE);
+  exit;
+}
+
 // ★ input.php から届いた PDF
 if (!isset($_FILES['pdf']) || $_FILES['pdf']['error'] != UPLOAD_ERR_OK) {
   echo json_encode(['error' => 'PDFが届いていません。'], JSON_UNESCAPED_UNICODE);
