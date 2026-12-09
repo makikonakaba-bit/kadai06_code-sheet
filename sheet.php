@@ -20,6 +20,9 @@ if ($s == null){
 
 // 日時を「2026年12月10日」の形にする
 $date = date('Y年n月j日', strtotime($s[1]));
+
+// この人のACP草案（PDF）の場所
+$pdf = 'data/drafts/'. $s[0]. 'pdf';
 ?>
 
 <!DOCTYPE html>
@@ -35,7 +38,9 @@ $date = date('Y年n月j日', strtotime($s[1]));
   </style>
 </head>
 <body>
-  <p><a href="list.php">← さがす画面へ</a></p>
+  <?php if (file_exists($pdf)) { ?>
+  <p><a href="<?= h($pdf) ?>" target="_blank">📄 ACP草案を見る（PDF）</a></p>
+  <?php } ?>
 
   <h2>コード確認書</h2>
   <p>（医療処置に関する事前指示書）</p>

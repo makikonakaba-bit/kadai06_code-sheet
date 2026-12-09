@@ -15,10 +15,18 @@ $line = $id . ',' . date('Y-m-d H:i') . ','
       . post('b_cardiac') . ',' . post('b_care') . ',' . post('b_tube') . ','
       . post('note') . "\n";
 
-      // ファイルを開いて、いちばん下に1行足して、閉じる
+// ファイルを開いて、いちばん下に1行足して、閉じる
 $file = fopen('data/sheets.csv', 'a');
 fwrite($file, $line);
 fclose($file);
+
+// ACP草案のPDFが届いていたら、data/drafts/番号.pdf としてしまう
+if (isset($_FILES['pdf']) && $_FILES['pdf']['error'] == UPLOAD_ERR_OK) {
+  if (!is_dir('data/drafts')) {
+    mkdir('data/drafts');
+  }
+  move_uploaded_file($_FILES['pdf']['tmp_name'], 'data/drafts/' . $id . '.pdf');
+}
 
 // 書き終わったら、書く画面にもどる（あとで「確認書を見る画面」に変えます）
 header('Location: list.php');
