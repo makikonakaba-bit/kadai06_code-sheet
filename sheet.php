@@ -30,12 +30,7 @@ $pdf = 'data/drafts/'. $s[0] . '.pdf';
 <head>
   <meta charset="UTF-8" />
   <title><?= h($s[2]) ?>さんのコード確認書</title>
-    <style>
-    .item::before { content: "☐ "; }
-    .item.on::before { content: "☑ "; }
-    .item.on { font-weight: bold; }
-    .basis { background: #e8f2ea; border-left: 4px solid #2e6b45; padding: 4px 10px; color: #2e6b45; }
-  </style>
+  <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
   <?php if (file_exists($pdf)) { ?>

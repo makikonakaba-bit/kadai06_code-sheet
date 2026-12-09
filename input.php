@@ -6,7 +6,8 @@ require_once 'functions.php';
 <head>
   <meta charset="UTF-8" />
   <title>希望を書く</title>
-  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+   <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+  <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
   <h1>もしものときのコード確認書</h1>
@@ -15,7 +16,7 @@ require_once 'functions.php';
    <form action="write.php" method="post" enctype="multipart/form-data">
 
  <!-- 自動転記：ACP草案のPDFを選んで、ボタンを押す -->
-    <div>
+    <div class="auto">
       <p>ACP文書草案（PDF）から、自動で転記する</p>
       <input type="file" name="pdf" id="pdf" accept="application/pdf">
        <p>合言葉：<input type="password" id="aikotoba" size="20"></p>
@@ -61,7 +62,8 @@ require_once 'functions.php';
       <textarea name="note" rows="3" cols="60" placeholder="例：輸血は望まない／痛みだけはとってほしい"></textarea></p>
     　
       <button type="submit">保存する</button>
-    
+  </form>
+
   <script>
     // 「自動で転記する」ボタンを押したとき
     $("#auto").on("click", function () {  // 名札 auto（ボタン）が押されたら、{ } の中をする
@@ -102,9 +104,9 @@ require_once 'functions.php';
         $("input[name=b_tube]").val(data.basis.tube);
 
         // ラジオボタンを、いったん全部外す
-        $("input[name=cardiac]").prop("checked",false)
-        $("input[name=care]").prop("checked",false)
-        $("input[name=tube]").prop("checked",false)
+        $("input[name=cardiac]").prop("checked",false);
+        $("input[name=care]").prop("checked",false);
+        $("input[name=tube]").prop("checked",false);
         
 
         // 答えがある欄だけ、同じValueのラジオボタンをえらぶ
@@ -115,9 +117,11 @@ require_once 'functions.php';
        
         $("#autoStatus").html("転記しました。中身を確かめてください。");
 
+      }).fail(function () {
+        // 通信がとぎれたときなど、返事が来なかったとき
+        $("#autoStatus").html("うまく読めませんでした。少し時間をおいて、もう一度お試しください。");
       });
     });
   </script>
-  </form>
 </body>
 </html>

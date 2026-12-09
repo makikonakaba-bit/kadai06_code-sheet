@@ -12,6 +12,7 @@ $sheets = array_reverse(readCsv('data/sheets.csv'));
 <head>
   <meta charset="UTF-8" />
   <title>さがす（医療者）</title>
+  <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
   <h1>もしものときのコード確認書</h1>
@@ -31,7 +32,7 @@ $sheets = array_reverse(readCsv('data/sheets.csv'));
       }
     ?>
       <tr>
-                <td><a href="sheet.php?id=<?= h($s[0]) ?>"><?= h($s[2]) ?></a><br><?= h($s[3]) ?>年生まれ</td>
+        <td><a href="sheet.php?id=<?= h($s[0]) ?>"><?= h($s[2]) ?></a><?php if (($s[3] ?? '') != '') { ?><br><?= h($s[3]) ?>年生まれ<?php } ?></td>
         <td><?= shortLabel($s[8]) ?></td>
         <td><?= shortLabel($s[9]) ?></td>
         <td><?= shortLabel($s[10]) ?></td>

@@ -1,0 +1,86 @@
+/* =====土台：三つの画面で使う ===== */
+body{
+    font-family: "BIZ UDPGothic", "Meiryo", sans-serif;
+    color: #111;
+    background: #fff;
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 16px 24px;
+    line-height: 1.6;
+}
+h1{
+    font-size: 1.5rem;
+    border-bottom: 3px solid #1f3a5f;
+    padding-bottom: 6px;
+}
+
+/* ===== 一覧の表 ===== */
+table{
+    width: 100%;
+    border-collapse: collapse;
+}
+th, td{
+    border: 1px solid #999;
+    padding: 6px 10px;
+    text-align: left;
+}
+th{
+    background: #1f3a5f;
+    color: #fff;
+}
+
+/* ===== 確認書：えらんだ項目 ===== */
+h3{
+    font-size: 1.1rem;
+    margin: 20px 0 6px;
+}
+.item{
+    color: #888;
+    padding: 4px 10px;
+    border-left: 4px solid transparent;
+}
+.item::before{ content: "☐ "; }
+.item.on{
+    color: #111;
+    font-weight: bold;
+    background: #e6ecf3;
+    border-left: 4px solid #1f3a5f;
+}
+.item.on::before{ content: "☑ "; }
+
+/* ===== 転記根拠（本人の言葉）：緑はここだけ ===== */
+.basis{
+    background: #e8f2ea;
+    border-left: 4px solid #2e6b45;
+    padding: 4px 10px;
+    color: #2e6b45;
+}
+
+/* ===== 入力画面 ===== */
+input[type=text], input[type=password], textarea{
+    font: inherit;
+    border: 1px solid #999;
+    padding: 4px 6px;
+}
+/* 転記根拠の欄にも、緑の線（本人の言葉を書く欄のしるし） */
+input[name^="b_"]{
+    border-left: 4px solid #2e6b45;
+}
+button{
+    font: inherit;
+    padding: 6px 18px;
+    background: #1f3a5f;
+    color: #fff;
+    border: none;
+    cursor: pointer;
+}
+button:hover{
+    background: #16304f;
+}
+/* 自動転記の囲み */
+.auto{
+    border: 1px solid #1f3a5f;
+    background: #f3f6f9;
+    padding: 4px 16px;
+    margin-bottom: 20px;
+}
