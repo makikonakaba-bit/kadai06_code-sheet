@@ -24,7 +24,8 @@ require_once 'functions.php';
     </div>
     <p>患者氏名 <input type="text" name="name" required></p>
     <p>生まれた年 <input type="text" name="born" placeholder="1946"></p>
-    <p>代理判断者 <input type="text" name="proxy" placeholder="山田みどり・長女"></p>
+        <p>代理判断者 <input type="text" name="proxy" placeholder="山田みどり">
+      続柄 <input type="text" name="relation" size="10" placeholder="長女"></p>
 
     <p>書いている人
       <label><input type="radio" name="role" value="本人" required> 本人</label>
@@ -98,6 +99,7 @@ require_once 'functions.php';
         // 文字の欄を埋める
         $("input[name=name]").val(data.name);
         $("input[name=proxy]").val(data.proxy);
+        $("input[name=relation]").val(data.relation);
         $("textarea[name=values]").val(data.values);
         $("input[name=b_cardiac]").val(data.basis.cardiac);
         $("input[name=b_care]").val(data.basis.care);
